@@ -27,6 +27,7 @@ function show() {
     tab.tabIndex = index === current ? 0 : -1;
   });
   document.querySelector('.tabs').style.setProperty('--step', current);
+  document.body.dataset.step = STEPS[current];
   onChange();
 }
 

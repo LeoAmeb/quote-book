@@ -33,32 +33,14 @@ body {
 
 /* Preview */
 
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--bg);
-}
-
 #stage {
-  height: 44svh;
-  padding: 14px var(--gutter);
-  display: grid;
-  place-items: center;
   overflow: hidden;
   background-color: var(--stage, #a63220);
-  transition:
-    height 0.35s var(--ease),
-    background-color 0.5s;
-}
-
-.typing #stage {
-  height: 25svh;
+  transition: background-color 0.5s;
 }
 
 .story {
   position: relative;
-  height: 100%;
   aspect-ratio: 9 / 16;
   border-radius: 14px;
   overflow: hidden;
@@ -85,7 +67,6 @@ body {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 12px var(--gutter) 0;
   padding: 3px;
   background: var(--fill);
   border-radius: 13px;
@@ -138,10 +119,6 @@ body {
 }
 
 /* Form */
-
-form {
-  padding: 18px var(--gutter) 0;
-}
 
 h1 {
   margin: 0;
@@ -202,6 +179,7 @@ textarea:focus {
 
 textarea {
   min-height: 118px;
+  max-height: 260px;
   margin-top: -8px;
   font-family: Literata, Georgia, serif;
   font-size: 18px;
@@ -530,21 +508,93 @@ p {
   display: none;
 }
 
-/* Phone: the title stays for screen readers only */
+/* Phone. The fields stay at the top, clear of the keyboard, so Safari has no reason to
+   move the page when one is tapped. The preview goes below them, and only moves above in
+   the design step, where nothing is typed. */
 @media (max-width: 799px) {
+  h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  .top,
+  form {
+    display: contents;
+  }
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin: 0;
+    padding: 8px calc(var(--gutter) + 3px);
+    border-radius: 0;
+    background: var(--bg);
+  }
+  .tabs::before {
+    content: '';
+    position: absolute;
+    inset: 5px var(--gutter);
+    border-radius: 13px;
+    background: var(--fill);
+  }
+  .marker {
+    inset: 8px auto 8px calc(var(--gutter) + 3px);
+    width: calc((100% - 2 * var(--gutter) - 6px) / 3);
+  }
+  section {
+    order: 2;
+    padding: 10px var(--gutter) 12px;
+  }
+  #stage {
+    order: 3;
+    position: relative;
+    flex: 1 0 240px;
+  }
+  .foot {
+    order: 4;
+    z-index: 3;
+    margin: 0;
+  }
+  .foot::before {
+    display: none;
+  }
+  .story {
+    position: absolute;
+    inset: 12px auto 12px 50%;
+    translate: -50% 0;
+  }
+  textarea {
+    max-height: 150px;
+  }
+
+  [data-step='diseno'] #stage {
+    order: 1;
+    position: sticky;
+    top: 60px;
+    z-index: 2;
+    flex: 0 0 40svh;
+  }
+  [data-step='diseno'] .tabs {
+    order: 0;
+  }
+  [data-step='diseno'] .foot::before {
+    display: block;
+  }
+
   #styles {
     grid-template-columns: repeat(3, 66px);
     gap: 26px;
   }
   #styles span {
     white-space: nowrap;
-  }
-  h1 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }
 
@@ -559,8 +609,9 @@ p {
   .top {
     display: contents;
   }
-  #stage,
-  .typing #stage {
+  #stage {
+    display: grid;
+    place-items: center;
     grid-column: 1;
     grid-row: 1 / 4;
     position: sticky;
@@ -583,9 +634,6 @@ p {
   }
   h1 {
     margin: clamp(24px, 9vh, 110px) 0 24px;
-  }
-  .tabs {
-    margin: 0;
   }
   form {
     padding: 26px 0 0;

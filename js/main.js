@@ -81,7 +81,7 @@ let erased = null; // what "Nueva cita" removed, to bring it back
 function fitQuote() {
   const box = $('quote');
   box.style.height = 'auto';
-  if (box.scrollHeight) box.style.height = Math.min(box.scrollHeight + 2, 260) + 'px';
+  if (box.scrollHeight) box.style.height = box.scrollHeight + 2 + 'px';
   $('clear').hidden = !erased && !state.quote;
   $('clear').textContent = erased ? 'Deshacer' : 'Nueva cita';
 }
@@ -181,17 +181,6 @@ function connectForm() {
   $('drop').addEventListener('click', removeCover);
   $('dropPhoto').addEventListener('click', removePhoto);
   $('f').addEventListener('submit', submit);
-
-  // On a phone the keyboard takes half the screen, so the preview makes room for it
-  const typing = (event) => event.target.matches('textarea, input:not([type])');
-  let leaving = 0;
-  $('f').addEventListener('focusin', (event) => {
-    clearTimeout(leaving);
-    document.body.classList.toggle('typing', typing(event));
-  });
-  $('f').addEventListener('focusout', () => {
-    leaving = setTimeout(() => document.body.classList.remove('typing'), 120);
-  });
 }
 
 await restore(loadImage);
