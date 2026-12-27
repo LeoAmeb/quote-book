@@ -7,6 +7,12 @@ Convierte la cita de un libro en una imagen vertical (1080 × 1920) para compart
 - Foto de fondo con encuadre y oscurecido.
 - El borrador y las fotos se guardan solo en tu navegador.
 
+## Archivos
+
+- `index.html`: la estructura de la página.
+- `styles.css`: los estilos.
+- `app.js`: el dibujo de la imagen, la búsqueda de portadas y el botón de compartir.
+
 ## Usarla en tu computadora
 
 No hay nada que instalar ni compilar. Desde esta carpeta:
