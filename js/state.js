@@ -4,10 +4,9 @@ const PHOTO_KEY = DRAFT_KEY + '-fondo';
 const HEX = /^#[0-9a-f]{6}$/;
 
 export const state = {
-  quote:
-    'En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.',
-  book: 'Don Quijote de la Mancha',
-  author: 'Miguel de Cervantes',
+  quote: '',
+  book: '',
+  author: '',
   page: '',
   style: 'libro', // libro, marca or color
   color: 'tomate', // a name from colors.js, or portada
@@ -23,7 +22,7 @@ export const media = { cover: null, photo: null, photoSrc: '' };
 
 export function saveDraft() {
   try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...state, version: 2 }));
   } catch {}
 }
 
@@ -42,6 +41,15 @@ export async function restore(loadImage) {
     photoSrc = localStorage.getItem(PHOTO_KEY);
   } catch {}
   if (draft) for (const key in state) if (typeof draft[key] === 'string') state[key] = draft[key];
+
+  // The first version saved its example as if the person had written it
+  if (
+    draft &&
+    !draft.version &&
+    state.quote.startsWith('En un lugar de la Mancha, de cuyo nombre') &&
+    state.quote.endsWith('galgo corredor.')
+  )
+    state.quote = state.book = state.author = '';
 
   if (!HEX.test(state.own)) state.own = '';
   if (!HEX.test(state.tone)) state.tone = '';

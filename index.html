@@ -22,53 +22,100 @@
   </head>
   <body>
     <main>
-      <div id="stage"><img id="out" alt="Vista previa de la historia" /></div>
+      <div class="top">
+        <div id="stage">
+          <div class="story">
+            <canvas
+              id="out"
+              width="1080"
+              height="1920"
+              role="img"
+              aria-label="Vista previa de la historia"
+            ></canvas>
+            <canvas id="ghost" width="1080" height="1920" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Pasos">
+          <button type="button" role="tab" id="tab-cita" aria-controls="cita">Cita</button>
+          <button type="button" role="tab" id="tab-libro" aria-controls="libro">Libro</button>
+          <button type="button" role="tab" id="tab-diseno" aria-controls="diseno">Diseño</button>
+          <span class="marker" aria-hidden="true"></span>
+        </div>
+      </div>
       <form id="f">
         <h1>Comparte lo que estás leyendo</h1>
-        <label
-          >Cita<textarea id="quote" maxlength="600"></textarea><span class="note" id="count"></span
-        ></label>
-        <label>Libro<input id="book" maxlength="90" autocomplete="off" /></label>
-        <div class="two">
-          <label>Autor<input id="author" maxlength="60" autocomplete="off" /></label
-          ><label>Página<input id="page" maxlength="6" inputmode="numeric" autocomplete="off" /></label>
-        </div>
-        <fieldset>
-          <legend>Estilo</legend>
-          <div class="row" id="styles"></div>
-        </fieldset>
-        <fieldset>
-          <legend>Fondo</legend>
-          <div class="row">
+
+        <section id="cita" role="tabpanel" aria-labelledby="tab-cita">
+          <label for="quote">¿Qué cita quieres compartir?</label>
+          <textarea id="quote" maxlength="600" rows="4" placeholder="Escribe o pega la cita"></textarea>
+          <div class="under">
+            <span class="note" id="count" role="status"></span>
+            <button type="button" class="quiet" id="clear" hidden>Nueva cita</button>
+          </div>
+        </section>
+
+        <section id="libro" role="tabpanel" aria-labelledby="tab-libro" hidden>
+          <label
+            >Libro<input
+              id="book"
+              maxlength="90"
+              autocomplete="off"
+              enterkeyhint="search"
+              placeholder="Don Quijote de la Mancha"
+          /></label>
+          <div class="two">
             <label
-              ><input type="file" id="photo" accept="image/*" /><span id="photoText"
-                >Poner una foto</span
-              ></label
-            ><button type="button" id="dropPhoto" hidden>Quitar foto</button>
+              >Autor<input
+                id="author"
+                maxlength="60"
+                autocomplete="off"
+                autocapitalize="words"
+                enterkeyhint="search"
+                placeholder="Miguel de Cervantes"
+            /></label>
+            <label>Página<input id="page" maxlength="6" inputmode="numeric" autocomplete="off" /></label>
           </div>
-          <div class="two even" id="tune" hidden>
-            <label>Encuadre<input type="range" id="pos" min="0" max="100" /></label
-            ><label id="darkBox">Oscurecer<input type="range" id="dark" min="0" max="85" /></label>
-          </div>
-        </fieldset>
-        <fieldset id="colorBox">
-          <legend>Color</legend>
-          <div class="row sw" id="colors"></div>
-        </fieldset>
-        <div>
-          <div class="row" style="margin: 0">
-            <button type="button" id="find">Buscar portada</button
-            ><label
+          <div class="row">
+            <button type="button" id="find">Buscar portada</button>
+            <label class="file"
               ><input type="file" id="cover" accept="image/*" /><span id="coverText"
-                >Añadir foto de la portada</span
+                >Usar una foto</span
               ></label
-            ><button type="button" id="drop" hidden>Quitar portada</button>
+            >
           </div>
           <div id="hits" hidden></div>
           <p class="note" id="found" role="status"></p>
-        </div>
+          <button type="button" class="quiet" id="drop" hidden>Quitar portada</button>
+        </section>
+
+        <section id="diseno" role="tabpanel" aria-labelledby="tab-diseno" hidden>
+          <fieldset>
+            <legend>Estilo</legend>
+            <div id="styles"></div>
+          </fieldset>
+          <fieldset id="colorBox">
+            <legend>Color</legend>
+            <div class="swatches" id="colors"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Foto de fondo</legend>
+            <div class="row">
+              <label class="file"
+                ><input type="file" id="photo" accept="image/*" /><span id="photoText"
+                  >Poner una foto</span
+                ></label
+              >
+              <button type="button" class="quiet" id="dropPhoto" hidden>Quitar foto</button>
+            </div>
+            <div class="two even" id="tune" hidden>
+              <label>Encuadre<input type="range" id="pos" min="0" max="100" /></label>
+              <label id="darkBox">Oscurecer<input type="range" id="dark" min="0" max="85" /></label>
+            </div>
+          </fieldset>
+        </section>
+
         <div class="foot">
-          <button id="go" type="submit" disabled>Guardar imagen</button>
+          <button id="go" type="submit"><span id="goText">Siguiente</span></button>
           <p class="note" id="msg" role="status"></p>
         </div>
       </form>

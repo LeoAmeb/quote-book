@@ -16,8 +16,10 @@ css/styles.css          los estilos
 assets/icons/           los íconos
 js/main.js              el arranque y el formulario
 js/card.js              el dibujo de la imagen y sus tres estilos
+js/steps.js             los tres pasos y sus pestañas
 js/covers.js            la búsqueda de portadas en Open Library
 js/share.js             la vista previa, compartir y guardar
+js/motion.js            las animaciones
 js/state.js             lo que escribes y eliges, y cómo se recuerda
 js/colors.js            los colores
 js/images.js            la lectura de fotos

@@ -57,10 +57,28 @@ const put = (x, t, l, top, al = 'left') => {
   t.lines.forEach((v, i) => x.fillText(v, l, top + i * t.lh + t.n * 0.98));
 };
 
+const EXAMPLE = {
+  quote:
+    'En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.',
+  book: 'Don Quijote de la Mancha',
+  author: 'Miguel de Cervantes',
+  page: '',
+};
+
+// What the story says. Until something is written, an example shows how it will look
+function words() {
+  const written = ['quote', 'book', 'author'].some((key) => state[key].trim());
+  return written ? state : EXAMPLE;
+}
+
 export const quoted = () =>
-  '“' + (state.quote.trim().replace(/^["“«]\s*|\s*["”»]$/g, '') || 'Escribe aquí tu cita') + '”';
+  '“' +
+  (words()
+    .quote.trim()
+    .replace(/^["“«]\s*|\s*["”»]$/g, '') || 'Escribe aquí tu cita') +
+  '”';
 const credit = () =>
-  [state.author.trim(), state.page.trim() && 'p. ' + state.page.trim()].filter(Boolean).join(', ');
+  [words().author.trim(), words().page.trim() && 'p. ' + words().page.trim()].filter(Boolean).join(', ');
 
 const box = (x, l, t, w, h, r) => {
   x.beginPath();
@@ -92,7 +110,7 @@ function drawBook(x, l, t, w, h, p) {
     x.fillStyle = '#17151c';
     const a = fit(
       x,
-      state.book.trim() || 'Tu libro',
+      words().book.trim() || 'Tu libro',
       w * 0.72,
       h * 0.52,
       w * 0.15,
@@ -102,7 +120,7 @@ function drawBook(x, l, t, w, h, p) {
     );
     put(x, a, l + w * 0.15, t + h * 0.1);
     x.fillStyle = '#fff';
-    const b = fit(x, state.author.trim(), w * 0.72, h * 0.16, w * 0.075, w * 0.045, (n) => SANS(n), 1.2);
+    const b = fit(x, words().author.trim(), w * 0.72, h * 0.16, w * 0.075, w * 0.045, (n) => SANS(n), 1.2);
     put(x, b, l + w * 0.15, t + h * 0.78);
   }
   const g = x.createLinearGradient(l, 0, l + w * 0.1, 0);
@@ -141,7 +159,7 @@ function drawHighlighted(x, p) {
     ch = media.cover ? 186 : 0,
     tw = iw - (media.cover ? cw + 32 : 0);
   const t = fit(x, quoted(), iw, 900, 80, 32, SERIF, 1.46);
-  const a = fit(x, state.book.trim(), tw, 110, 42, 30, (n) => SANS(n, 700), 1.18),
+  const a = fit(x, words().book.trim(), tw, 110, 42, 30, (n) => SANS(n, 700), 1.18),
     c = fit(x, credit(), tw, 90, 36, 28, (n) => SANS(n, 400), 1.25);
   const fh = Math.max(ch, a.h + c.h + 6),
     ph = pad + t.h + 60 + fh + pad,
@@ -198,7 +216,7 @@ function drawCover(x, p, ink) {
   const bw = 400,
     bh = 600,
     t = fit(x, quoted(), 860, 440, 66, 32, SERIF, 1.36);
-  const a = fit(x, state.book.trim(), 860, 100, 40, 30, (n) => SANS(n, 700), 1.2),
+  const a = fit(x, words().book.trim(), 860, 100, 40, 30, (n) => SANS(n, 700), 1.2),
     c = fit(x, credit(), 860, 50, 34, 26, (n) => SANS(n, 400), 1.25);
   let y = Math.round(935 - (bh + 72 + t.h + 44 + a.h + c.h + 4) / 2);
   if (!media.photo) {
@@ -227,7 +245,7 @@ function drawPlain(x, p, ink) {
   const t = fit(x, quoted(), 880, 1040, 118, 38, SERIF, 1.26),
     cw = media.cover ? 124 : 0,
     tw = 880 - (media.cover ? 156 : 0);
-  const a = fit(x, state.book.trim(), tw, 110, 46, 32, (n) => SANS(n, 700), 1.18),
+  const a = fit(x, words().book.trim(), tw, 110, 46, 32, (n) => SANS(n, 700), 1.18),
     c = fit(x, credit(), tw, 90, 38, 28, (n) => SANS(n, 400), 1.25);
   const fh = Math.max(media.cover ? 186 : 0, a.h + c.h + 6),
     top = Math.round(935 - (t.h + 80 + fh) / 2),
@@ -260,17 +278,17 @@ function drawPlain(x, p, ink) {
 const DRAWERS = { libro: drawCover, marca: drawHighlighted, color: drawPlain };
 
 // Paints the whole story. Returns true if some text did not fit
-export function drawStory(x) {
+export function drawStory(x, style = state.style) {
   const p = palette(state);
   x.fillStyle = p.bg;
   x.fillRect(0, 0, W, H);
   if (media.photo) {
     backdrop(x);
-    if (state.style !== 'marca') {
+    if (style !== 'marca') {
       x.fillStyle = `rgba(0,0,0,${state.dark / 100})`;
       x.fillRect(0, 0, W, H);
     }
   }
-  const draw = DRAWERS[state.style] || drawCover;
+  const draw = DRAWERS[style] || drawCover;
   return draw(x, p, media.photo ? '#ffffff' : inkOn(p.bg));
 }
