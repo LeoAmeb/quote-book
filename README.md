@@ -9,9 +9,19 @@ Convierte la cita de un libro en una imagen vertical (1080 × 1920) para compart
 
 ## Archivos
 
-- `index.html`: la estructura de la página.
-- `styles.css`: los estilos.
-- `app.js`: el dibujo de la imagen, la búsqueda de portadas y el botón de compartir.
+```
+index.html              la página
+manifest.webmanifest    nombre e ícono al añadirla a la pantalla de inicio
+css/styles.css          los estilos
+assets/icons/           los íconos
+js/main.js              el arranque y el formulario
+js/card.js              el dibujo de la imagen y sus tres estilos
+js/covers.js            la búsqueda de portadas en Open Library
+js/share.js             la vista previa, compartir y guardar
+js/state.js             lo que escribes y eliges, y cómo se recuerda
+js/colors.js            los colores
+js/images.js            la lectura de fotos
+```
 
 ## Usarla en tu computadora
 

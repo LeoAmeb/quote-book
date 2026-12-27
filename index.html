@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <title>Citas para historias</title>
     <meta
-      name="claude:search"
+      name="description"
       content="Editor en español que convierte la cita de un libro en una imagen vertical para historias de Instagram. Se escribe la cita, el libro y el autor, se añade una foto de la portada o una foto de fondo si se quiere y se elige entre tres estilos y varios colores. Muestra la historia terminada al lado del formulario. Generador de tarjetas de citas, quote card maker."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -13,12 +13,12 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Literata:opsz,wght@7..72,500&display=swap"
     />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="icon" href="icon-192.png" />
-    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="icon" href="assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
     <meta name="apple-mobile-web-app-title" content="Citas" />
     <meta name="theme-color" content="#e8452c" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/main.js"></script>
   </head>
   <body>
     <main>
@@ -57,7 +57,7 @@
         </fieldset>
         <div>
           <div class="row" style="margin: 0">
-            <button type="button" id="find" hidden>Buscar portada</button
+            <button type="button" id="find">Buscar portada</button
             ><label
               ><input type="file" id="cover" accept="image/*" /><span id="coverText"
                 >Añadir foto de la portada</span
@@ -66,10 +66,6 @@
           </div>
           <div id="hits" hidden></div>
           <p class="note" id="found" role="status"></p>
-          <p class="note" id="outside" hidden>
-            <a id="ol" target="_blank" rel="noopener">Busca la portada en Open Library</a>, guárdala en tus
-            fotos y añádela aquí.
-          </p>
         </div>
         <div class="foot">
           <button id="go" type="submit" disabled>Guardar imagen</button>

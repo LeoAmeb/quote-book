@@ -229,8 +229,7 @@ p {
 a {
   color: inherit;
 }
-#found:not(:empty),
-#outside {
+#found:not(:empty) {
   margin-top: 8px;
 }
 .foot {
