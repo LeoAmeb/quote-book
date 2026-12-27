@@ -77,7 +77,18 @@ export function changed({ fade = false } = {}) {
   updateButton();
 }
 
+// Computers have a share menu too, but Instagram is not in it: there, saving is what works
+const onPhone = matchMedia('(pointer: coarse)').matches;
+
+const LATER = onPhone
+  ? 'Después abre Instagram, crea una historia y elige esta imagen.'
+  : 'Se descarga en tu computadora. Para subirla a Instagram, pásala a tu teléfono.';
+const SAVED = onPhone
+  ? 'Abre Instagram, crea una historia y elige la imagen guardada.'
+  : 'Imagen descargada. Pásala a tu teléfono para subirla a Instagram.';
+
 function canShare() {
+  if (!onPhone) return false;
   try {
     const sample = file || new File([''], 'cita.png', { type: 'image/png' });
     return !!navigator.canShare?.({ files: [sample] });
@@ -98,10 +109,7 @@ export function updateButton() {
     ? ''
     : !written
       ? 'Escribe una cita para poder compartirla.'
-      : message ||
-        (share
-          ? 'Elige Instagram en el menú de tu teléfono.'
-          : 'Después abre Instagram, crea una historia y elige esta imagen.');
+      : message || (share ? 'Elige Instagram en el menú de tu teléfono.' : LATER);
 }
 
 export function say(text) {
@@ -149,7 +157,7 @@ export async function submit(event) {
     say('No se pudo preparar la imagen. Inténtalo de nuevo.');
   }
   $('go').classList.remove('busy');
-  if (result === 'saved') say('Abre Instagram, crea una historia y elige la imagen guardada.');
+  if (result === 'saved') say(SAVED);
   if (result === 'saved' || result === 'shared') {
     $('go').classList.add('success');
     $('goText').textContent = 'Listo';

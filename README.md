@@ -14,6 +14,7 @@ index.html              la página
 manifest.webmanifest    nombre e ícono al añadirla a la pantalla de inicio
 css/styles.css          los estilos
 assets/icons/           los íconos
+scripts/version.mjs     marca la versión de los archivos
 js/main.js              el arranque y el formulario
 js/card.js              el dibujo de la imagen y sus tres estilos
 js/steps.js             los tres pasos y sus pestañas
@@ -24,6 +25,10 @@ js/state.js             lo que escribes y eliges, y cómo se recuerda
 js/colors.js            los colores
 js/images.js            la lectura de fotos
 ```
+
+## Antes de subir un cambio
+
+Si cambias algo en `css/` o `js/`, ejecuta `node scripts/version.mjs`. Actualiza la versión en `index.html` para que el navegador no mezcle archivos viejos y nuevos.
 
 ## Usarla en tu computadora
 

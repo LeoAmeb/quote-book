@@ -17,11 +17,28 @@
     <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
     <meta name="apple-mobile-web-app-title" content="Citas" />
     <meta name="theme-color" content="#e8452c" />
-    <link rel="stylesheet" href="css/styles.css" />
-    <script type="module" src="js/main.js"></script>
+    <!-- version: written by scripts/version.mjs -->
+    <link rel="stylesheet" href="css/styles.css?v=bb3e6b71" />
+    <script type="importmap">
+      {
+        "imports": {
+          "./js/card.js": "./js/card.js?v=bb3e6b71",
+          "./js/colors.js": "./js/colors.js?v=bb3e6b71",
+          "./js/covers.js": "./js/covers.js?v=bb3e6b71",
+          "./js/images.js": "./js/images.js?v=bb3e6b71",
+          "./js/motion.js": "./js/motion.js?v=bb3e6b71",
+          "./js/share.js": "./js/share.js?v=bb3e6b71",
+          "./js/state.js": "./js/state.js?v=bb3e6b71",
+          "./js/steps.js": "./js/steps.js?v=bb3e6b71"
+        }
+      }
+    </script>
+    <script type="module" src="js/main.js?v=bb3e6b71"></script>
+    <!-- /version -->
   </head>
   <body>
     <main>
+      <h1>Comparte lo que estás leyendo</h1>
       <div class="top">
         <div id="stage">
           <div class="story">
@@ -43,8 +60,6 @@
         </div>
       </div>
       <form id="f">
-        <h1>Comparte lo que estás leyendo</h1>
-
         <section id="cita" role="tabpanel" aria-labelledby="tab-cita">
           <label for="quote">¿Qué cita quieres compartir?</label>
           <textarea id="quote" maxlength="600" rows="4" placeholder="Escribe o pega la cita"></textarea>
