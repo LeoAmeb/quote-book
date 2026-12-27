@@ -18,22 +18,24 @@
     <meta name="apple-mobile-web-app-title" content="Citas" />
     <meta name="theme-color" content="#e8452c" />
     <!-- version: written by scripts/version.mjs -->
-    <link rel="stylesheet" href="css/styles.css?v=92770964" />
+    <link rel="stylesheet" href="css/styles.css?v=4e99e2ca" />
     <script type="importmap">
       {
         "imports": {
-          "./js/card.js": "./js/card.js?v=92770964",
-          "./js/colors.js": "./js/colors.js?v=92770964",
-          "./js/covers.js": "./js/covers.js?v=92770964",
-          "./js/images.js": "./js/images.js?v=92770964",
-          "./js/motion.js": "./js/motion.js?v=92770964",
-          "./js/share.js": "./js/share.js?v=92770964",
-          "./js/sheets.js": "./js/sheets.js?v=92770964",
-          "./js/state.js": "./js/state.js?v=92770964"
+          "./js/card.js": "./js/card.js?v=4e99e2ca",
+          "./js/colors.js": "./js/colors.js?v=4e99e2ca",
+          "./js/covers.js": "./js/covers.js?v=4e99e2ca",
+          "./js/images.js": "./js/images.js?v=4e99e2ca",
+          "./js/motion.js": "./js/motion.js?v=4e99e2ca",
+          "./js/ocr.js": "./js/ocr.js?v=4e99e2ca",
+          "./js/scan.js": "./js/scan.js?v=4e99e2ca",
+          "./js/share.js": "./js/share.js?v=4e99e2ca",
+          "./js/sheets.js": "./js/sheets.js?v=4e99e2ca",
+          "./js/state.js": "./js/state.js?v=4e99e2ca"
         }
       }
     </script>
-    <script type="module" src="js/main.js?v=92770964"></script>
+    <script type="module" src="js/main.js?v=4e99e2ca"></script>
     <!-- /version -->
   </head>
   <body>
@@ -89,11 +91,38 @@
           rows="4"
           placeholder="Escribe o pega la cita"
         ></textarea>
-        <div class="under">
-          <span class="note" id="count" role="status"></span>
+        <span class="note" id="count" role="status"></span>
+        <div class="row">
+          <label class="file"
+            ><input type="file" id="page-photo" accept="image/*" /><span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8h3.500l1.500-2.500h6L16.500 8H20v11H4z" />
+                <circle cx="12" cy="13" r="3.500" /></svg
+              >Escanear la página</span
+            ></label
+          >
           <button type="button" class="quiet" id="clear" hidden>Nueva cita</button>
         </div>
       </div>
+    </dialog>
+
+    <dialog class="sheet" id="escaneo" aria-labelledby="escaneo-title">
+      <header>
+        <h2 id="escaneo-title" tabindex="-1">Elige la cita</h2>
+        <button type="button" class="close plain">Cancelar</button>
+      </header>
+      <div class="body">
+        <p id="scan-hint" role="status"></p>
+        <div id="scan-photo" hidden><img id="scan-image" alt="" /><i></i></div>
+        <progress id="scan-progress" max="1" aria-label="Lectura de la página" hidden></progress>
+        <div id="scan-text" lang="es" hidden></div>
+      </div>
+      <footer>
+        <label class="file"
+          ><input type="file" id="page-again" accept="image/*" /><span>Otra foto</span></label
+        >
+        <button type="button" id="scan-use" disabled>Usar esta cita</button>
+      </footer>
     </dialog>
 
     <dialog class="sheet" id="libro" aria-labelledby="libro-title">

@@ -1,9 +1,11 @@
-// The three modals: Cita, Libro and Diseño.
+// The modals: Cita, Libro and Diseño, and the scanner that opens from Cita.
 // On a phone they cover the page. On a computer they open beside the story, which stays usable
 import { animate } from './motion.js';
 
 const $ = (id) => document.getElementById(id);
-const SHEETS = ['cita', 'libro', 'diseno'];
+const SHEETS = ['cita', 'libro', 'diseno', 'escaneo'];
+// The scanner has no button of its own in the bar: it belongs to Cita
+const opener = (id) => $('open-' + (id === 'escaneo' ? 'cita' : id));
 const wide = matchMedia('(min-width: 800px)');
 let current = null;
 let onOpen = () => {};
@@ -14,12 +16,12 @@ export function markDone(id, done) {
   $('open-' + id).classList.toggle('done', done);
 }
 
-export function openSheet(id) {
+export function openSheet(id, { write = true } = {}) {
   if (current === id) return;
   if (current) finishClosing(current);
   current = id;
   document.body.dataset.sheet = id;
-  $('open-' + id).setAttribute('aria-expanded', 'true');
+  opener(id).setAttribute('aria-expanded', 'true');
   const sheet = $(id);
   if (wide.matches) sheet.show();
   else sheet.showModal();
@@ -28,7 +30,13 @@ export function openSheet(id) {
 
   // The keyboard opens right away where there is something to write. The entrance is short
   // on purpose: if the field were still far down, Safari would move the page to reach it
-  const field = id === 'cita' ? $('quote') : id === 'libro' && !$('book').value ? $('book') : null;
+  const field = !write
+    ? null
+    : id === 'cita'
+      ? $('quote')
+      : id === 'libro' && !$('book').value
+        ? $('book')
+        : null;
   (field || $(id + '-title')).focus({ preventScroll: true });
   const from = wide.matches ? 'translateX(28px)' : field ? 'translateY(28px)' : 'translateY(60%)';
   animate(
@@ -65,8 +73,8 @@ export function closeSheet(offset = 0) {
 function finishClosing(id) {
   $(id).close();
   $(id).style.transform = '';
-  $('open-' + id).setAttribute('aria-expanded', 'false');
-  if (!current) $('open-' + id).focus({ preventScroll: true });
+  opener(id).setAttribute('aria-expanded', 'false');
+  if (!current) opener(id).focus({ preventScroll: true });
 }
 
 // Pulling the header down closes the modal, as in other phone apps
@@ -97,8 +105,10 @@ export function connectSheets(callback) {
   onOpen = callback;
   for (const id of SHEETS) {
     const sheet = $(id);
-    $('open-' + id).setAttribute('aria-expanded', 'false');
-    $('open-' + id).addEventListener('click', () => (isOpen(id) ? closeSheet() : openSheet(id)));
+    if (id !== 'escaneo') {
+      opener(id).setAttribute('aria-expanded', 'false');
+      opener(id).addEventListener('click', () => (isOpen(id) ? closeSheet() : openSheet(id)));
+    }
     sheet.querySelector('.close').addEventListener('click', () => closeSheet());
     // Only the dimmed page around the modal reports the dialog itself as the target
     sheet.addEventListener('click', (event) => event.target === sheet && closeSheet());

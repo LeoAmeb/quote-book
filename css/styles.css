@@ -299,19 +299,6 @@ textarea {
   accent-color: var(--ink);
 }
 
-.under {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  margin-top: -8px;
-}
-
-.under .quiet {
-  margin-left: auto;
-}
-
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -450,6 +437,148 @@ button:active,
   to {
     opacity: 0.45;
   }
+}
+
+/* Scanner */
+
+.file svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.file span:has(svg) {
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.close.plain {
+  background: none;
+  color: inherit;
+  border: 1px solid var(--line);
+}
+
+/* Stays in sight while the page text scrolls */
+#scan-hint {
+  position: sticky;
+  top: -6px;
+  z-index: 1;
+  padding: 8px 0;
+  font-weight: 600;
+  background: var(--bg);
+}
+
+#scan-photo {
+  position: relative;
+  justify-self: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#scan-image {
+  display: block;
+  max-width: 100%;
+  max-height: 46svh;
+}
+
+/* The light that goes over the page while it is read */
+#scan-photo i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 42%, #ffe14d99 50%, transparent 50.5%);
+  background-size: 100% 200%;
+  animation: scan 2s ease-in-out infinite alternate;
+}
+
+@keyframes scan {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--fill);
+}
+
+::-webkit-progress-bar {
+  background: var(--fill);
+}
+
+::-webkit-progress-value {
+  background: var(--ink);
+  transition: width 0.3s;
+}
+
+::-moz-progress-bar {
+  background: var(--ink);
+}
+
+#scan-text {
+  font:
+    500 20px/1.75 Literata,
+    Georgia,
+    serif;
+}
+
+#scan-text p + p {
+  margin-top: 14px;
+}
+
+#scan-text button {
+  display: inline;
+  min-height: 0;
+  padding: 4px 0;
+  font: inherit;
+  text-align: start;
+  white-space: pre-wrap;
+  border: 0;
+  border-radius: 0;
+  transition: background-color 0.2s;
+}
+
+#scan-text button:active {
+  transform: none;
+}
+
+#scan-text .unsure {
+  text-decoration: underline dotted 2px var(--focus);
+  text-underline-offset: 5px;
+}
+
+#scan-text .picked {
+  color: #17151c;
+  background: #ffe14d;
+}
+
+.sheet footer {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px var(--gutter) max(14px, env(safe-area-inset-bottom));
+}
+
+#scan-use {
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+}
+
+#scan-use:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 /* Styles and colors */

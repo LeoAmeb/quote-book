@@ -4,6 +4,7 @@ import { COLORS } from './colors.js';
 import { closeResults, connectCovers } from './covers.js';
 import { dominantColor, loadImage, shadeFor, shrink } from './images.js';
 import { rise } from './motion.js';
+import { connectScanner } from './scan.js';
 import { changed, onDraw, render, send, updateButton } from './share.js';
 import { media, restore, savePhoto, state } from './state.js';
 import { connectSheets, isOpen } from './sheets.js';
@@ -189,6 +190,12 @@ buildStyles();
 showControls();
 connectForm();
 connectCovers(setCover);
+connectScanner((quote) => {
+  state.quote = quote;
+  erased = null;
+  showControls();
+  changed({ fade: true });
+});
 connectSheets(() => {
   drawMiniatures();
   fitQuote();

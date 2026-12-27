@@ -3,6 +3,7 @@
 Convierte la cita de un libro en una imagen vertical (1080 × 1920) para compartirla como historia.
 
 - Tres estilos: portada, subrayado y solo texto.
+- Escáner de citas: lee el texto de una foto de la página en tu propio dispositivo, sin enviarla.
 - Búsqueda de portadas en [Open Library](https://openlibrary.org), o una foto tuya.
 - Foto de fondo con encuadre y oscurecido.
 - El borrador y las fotos se guardan solo en tu navegador.
@@ -21,9 +22,12 @@ js/sheets.js            los modales de Cita, Libro y Diseño
 js/covers.js            la búsqueda de portadas en Open Library
 js/share.js             la vista previa, compartir y guardar
 js/motion.js            las animaciones
+js/scan.js              el escáner: la foto y la parte que eliges
+js/ocr.js               la lectura del texto de la foto
 js/state.js             lo que escribes y eliges, y cómo se recuerda
 js/colors.js            los colores
 js/images.js            la lectura de fotos
+vendor/tesseract/       Tesseract.js 7.0.0 con datos en español (licencia Apache 2.0)
 ```
 
 ## Antes de subir un cambio
