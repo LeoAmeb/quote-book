@@ -18,122 +18,153 @@
     <meta name="apple-mobile-web-app-title" content="Citas" />
     <meta name="theme-color" content="#e8452c" />
     <!-- version: written by scripts/version.mjs -->
-    <link rel="stylesheet" href="css/styles.css?v=92f55b2d" />
+    <link rel="stylesheet" href="css/styles.css?v=92770964" />
     <script type="importmap">
       {
         "imports": {
-          "./js/card.js": "./js/card.js?v=92f55b2d",
-          "./js/colors.js": "./js/colors.js?v=92f55b2d",
-          "./js/covers.js": "./js/covers.js?v=92f55b2d",
-          "./js/images.js": "./js/images.js?v=92f55b2d",
-          "./js/motion.js": "./js/motion.js?v=92f55b2d",
-          "./js/share.js": "./js/share.js?v=92f55b2d",
-          "./js/state.js": "./js/state.js?v=92f55b2d",
-          "./js/steps.js": "./js/steps.js?v=92f55b2d"
+          "./js/card.js": "./js/card.js?v=92770964",
+          "./js/colors.js": "./js/colors.js?v=92770964",
+          "./js/covers.js": "./js/covers.js?v=92770964",
+          "./js/images.js": "./js/images.js?v=92770964",
+          "./js/motion.js": "./js/motion.js?v=92770964",
+          "./js/share.js": "./js/share.js?v=92770964",
+          "./js/sheets.js": "./js/sheets.js?v=92770964",
+          "./js/state.js": "./js/state.js?v=92770964"
         }
       }
     </script>
-    <script type="module" src="js/main.js?v=92f55b2d"></script>
+    <script type="module" src="js/main.js?v=92770964"></script>
     <!-- /version -->
   </head>
   <body>
     <main>
       <h1>Comparte lo que estás leyendo</h1>
-      <div class="top">
-        <div id="stage">
-          <div class="story">
-            <canvas
-              id="out"
-              width="1080"
-              height="1920"
-              role="img"
-              aria-label="Vista previa de la historia"
-            ></canvas>
-            <canvas id="ghost" width="1080" height="1920" aria-hidden="true"></canvas>
-          </div>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Pasos">
-          <button type="button" role="tab" id="tab-cita" aria-controls="cita">Cita</button>
-          <button type="button" role="tab" id="tab-libro" aria-controls="libro">Libro</button>
-          <button type="button" role="tab" id="tab-diseno" aria-controls="diseno">Diseño</button>
-          <span class="marker" aria-hidden="true"></span>
+      <div id="stage">
+        <div class="story">
+          <canvas
+            id="out"
+            width="1080"
+            height="1920"
+            role="img"
+            aria-label="Vista previa de la historia"
+          ></canvas>
+          <canvas id="ghost" width="1080" height="1920" aria-hidden="true"></canvas>
         </div>
       </div>
-      <form id="f">
-        <section id="cita" role="tabpanel" aria-labelledby="tab-cita">
-          <label for="quote">¿Qué cita quieres compartir?</label>
-          <textarea id="quote" maxlength="600" rows="4" placeholder="Escribe o pega la cita"></textarea>
-          <div class="under">
-            <span class="note" id="count" role="status"></span>
-            <button type="button" class="quiet" id="clear" hidden>Nueva cita</button>
-          </div>
-        </section>
+      <p id="msg" role="status"></p>
+      <nav class="bar" aria-label="Partes de la historia">
+        <button type="button" id="open-cita" aria-haspopup="dialog" aria-controls="cita">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 17c3 0 4.500-2 4.500-5V7H4v5h3M15 17c3 0 4.500-2 4.500-5V7H14v5h3" /></svg
+          ><span>Cita</span>
+        </button>
+        <button type="button" id="open-libro" aria-haspopup="dialog" aria-controls="libro">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"
+            /></svg
+          ><span>Libro</span>
+        </button>
+        <button type="button" id="open-diseno" aria-haspopup="dialog" aria-controls="diseno">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+            <circle cx="16" cy="7" r="2.500" />
+            <circle cx="8" cy="17" r="2.500" /></svg
+          ><span>Diseño</span>
+        </button>
+        <button type="button" id="go"><span id="goText">Escribir una cita</span></button>
+      </nav>
+    </main>
 
-        <section id="libro" role="tabpanel" aria-labelledby="tab-libro" hidden>
+    <dialog class="sheet" id="cita" aria-labelledby="cita-title">
+      <header>
+        <h2 id="cita-title" tabindex="-1">¿Qué cita quieres compartir?</h2>
+        <button type="button" class="close">Listo</button>
+      </header>
+      <div class="body">
+        <textarea
+          aria-labelledby="cita-title"
+          id="quote"
+          maxlength="600"
+          rows="4"
+          placeholder="Escribe o pega la cita"
+        ></textarea>
+        <div class="under">
+          <span class="note" id="count" role="status"></span>
+          <button type="button" class="quiet" id="clear" hidden>Nueva cita</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="sheet" id="libro" aria-labelledby="libro-title">
+      <header>
+        <h2 id="libro-title" tabindex="-1">¿De qué libro es?</h2>
+        <button type="button" class="close">Listo</button>
+      </header>
+      <div class="body">
+        <label
+          >Libro<input
+            id="book"
+            maxlength="90"
+            autocomplete="off"
+            enterkeyhint="search"
+            placeholder="Don Quijote de la Mancha"
+        /></label>
+        <div class="two">
           <label
-            >Libro<input
-              id="book"
-              maxlength="90"
+            >Autor<input
+              id="author"
+              maxlength="60"
               autocomplete="off"
+              autocapitalize="words"
               enterkeyhint="search"
-              placeholder="Don Quijote de la Mancha"
+              placeholder="Miguel de Cervantes"
           /></label>
-          <div class="two">
-            <label
-              >Autor<input
-                id="author"
-                maxlength="60"
-                autocomplete="off"
-                autocapitalize="words"
-                enterkeyhint="search"
-                placeholder="Miguel de Cervantes"
-            /></label>
-            <label>Página<input id="page" maxlength="6" inputmode="numeric" autocomplete="off" /></label>
-          </div>
+          <label>Página<input id="page" maxlength="6" inputmode="numeric" autocomplete="off" /></label>
+        </div>
+        <div class="row">
+          <button type="button" id="find">Buscar portada</button>
+          <label class="file"
+            ><input type="file" id="cover" accept="image/*" /><span id="coverText">Usar una foto</span></label
+          >
+        </div>
+        <div id="hits" hidden></div>
+        <p class="note" id="found" role="status"></p>
+        <button type="button" class="quiet" id="drop" hidden>Quitar portada</button>
+      </div>
+    </dialog>
+
+    <dialog class="sheet" id="diseno" aria-labelledby="diseno-title">
+      <header>
+        <h2 id="diseno-title" tabindex="-1">Diseño</h2>
+        <button type="button" class="close">Listo</button>
+      </header>
+      <div class="body">
+        <fieldset>
+          <legend>Estilo</legend>
+          <div id="styles"></div>
+        </fieldset>
+        <fieldset id="colorBox">
+          <legend>Color</legend>
+          <div class="swatches" id="colors"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Foto de fondo</legend>
           <div class="row">
-            <button type="button" id="find">Buscar portada</button>
             <label class="file"
-              ><input type="file" id="cover" accept="image/*" /><span id="coverText"
-                >Usar una foto</span
+              ><input type="file" id="photo" accept="image/*" /><span id="photoText"
+                >Poner una foto</span
               ></label
             >
+            <button type="button" class="quiet" id="dropPhoto" hidden>Quitar foto</button>
           </div>
-          <div id="hits" hidden></div>
-          <p class="note" id="found" role="status"></p>
-          <button type="button" class="quiet" id="drop" hidden>Quitar portada</button>
-        </section>
-
-        <section id="diseno" role="tabpanel" aria-labelledby="tab-diseno" hidden>
-          <fieldset>
-            <legend>Estilo</legend>
-            <div id="styles"></div>
-          </fieldset>
-          <fieldset id="colorBox">
-            <legend>Color</legend>
-            <div class="swatches" id="colors"></div>
-          </fieldset>
-          <fieldset>
-            <legend>Foto de fondo</legend>
-            <div class="row">
-              <label class="file"
-                ><input type="file" id="photo" accept="image/*" /><span id="photoText"
-                  >Poner una foto</span
-                ></label
-              >
-              <button type="button" class="quiet" id="dropPhoto" hidden>Quitar foto</button>
-            </div>
-            <div class="two even" id="tune" hidden>
-              <label>Encuadre<input type="range" id="pos" min="0" max="100" /></label>
-              <label id="darkBox">Oscurecer<input type="range" id="dark" min="0" max="85" /></label>
-            </div>
-          </fieldset>
-        </section>
-
-        <div class="foot">
-          <button id="go" type="submit"><span id="goText">Siguiente</span></button>
-          <p class="note" id="msg" role="status"></p>
-        </div>
-      </form>
-    </main>
+          <p class="note" id="photoNote" role="status"></p>
+          <div class="two even" id="tune" hidden>
+            <label>Encuadre<input type="range" id="pos" min="0" max="100" /></label>
+            <label id="darkBox">Oscurecer<input type="range" id="dark" min="0" max="85" /></label>
+          </div>
+        </fieldset>
+      </div>
+    </dialog>
   </body>
 </html>

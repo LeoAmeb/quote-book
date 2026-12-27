@@ -19,31 +19,55 @@
   display: none !important;
 }
 
+html,
 body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  --bar: 146px;
+  --sheet: 47svh;
   margin: 0;
-  background: var(--bg);
+  background: var(--stage, #a63220);
   color: var(--ink);
   font:
     16px/1.5 'Instrument Sans',
     system-ui,
     sans-serif;
-  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.5s;
 }
 
-/* Preview */
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Story: as large as fits, always whole */
 
 #stage {
-  overflow: hidden;
-  background-color: var(--stage, #a63220);
-  transition: background-color 0.5s;
+  position: fixed;
+  inset: 16px 16px calc(var(--bar) + 16px);
+  display: grid;
+  place-items: center;
+  container-type: size;
+  transition:
+    bottom 0.35s var(--ease),
+    right 0.35s var(--ease);
 }
 
 .story {
   position: relative;
+  height: min(100cqh, 100cqw * 16 / 9);
   aspect-ratio: 9 / 16;
-  border-radius: 14px;
+  border-radius: 18px;
   overflow: hidden;
+  cursor: pointer;
   box-shadow:
     0 0 0 1px #ffffff40,
     0 14px 40px #0006;
@@ -61,72 +85,141 @@ body {
   pointer-events: none;
 }
 
-/* Steps */
+/* Controls */
 
-.tabs {
-  position: relative;
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--bar);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  padding: 3px;
-  background: var(--fill);
-  border-radius: 13px;
+  gap: 8px;
+  align-content: start;
+  padding: 10px var(--gutter) 0;
+  background: var(--bg);
+  border-radius: 22px 22px 0 0;
 }
 
-.tabs button {
+.bar button {
   position: relative;
-  z-index: 1;
-  min-height: 44px;
-  padding: 0 8px;
   border: 0;
-  background: none;
-  color: var(--soft);
-  transition: color 0.25s;
 }
 
-.tabs [aria-selected='true'] {
-  color: var(--bg);
+.bar button:not(#go) {
+  align-content: center;
+  height: 58px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.3;
 }
 
-.tabs button::after {
+.bar svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bar [aria-expanded='true'] {
+  background: var(--fill);
+}
+
+/* A dot marks what is already filled in */
+.bar button:not(#go)::after {
   content: '';
-  display: inline-block;
-  width: 0;
-  height: 6px;
-  margin-left: 0;
-  border-right: 2px solid;
-  border-bottom: 2px solid;
-  opacity: 0;
-  transform: translateY(-3px) rotate(40deg) scale(0);
-  transition: all 0.3s var(--ease);
-}
-
-.tabs .done::after {
-  width: 6px;
-  height: 11px;
-  margin-left: 8px;
-  opacity: 1;
-  transform: translateY(-1px) rotate(40deg);
-}
-
-.marker {
   position: absolute;
-  inset: 3px auto 3px 3px;
-  width: calc((100% - 6px) / 3);
-  border-radius: 10px;
+  top: 5px;
+  left: calc(50% + 14px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #12966a;
+  transform: scale(0);
+  transition: transform 0.3s var(--ease);
+}
+
+.bar .done::after {
+  transform: none !important;
+}
+
+#msg {
+  position: fixed;
+  inset: auto 16px calc(var(--bar) + 26px);
+  z-index: 1;
+  width: fit-content;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  font-size: 15px;
+  text-align: center;
+  color: #fff;
+  background: #17151ce6;
+  border-radius: 14px;
+}
+
+#msg:empty {
+  display: none;
+}
+
+/* Modals */
+
+.sheet {
+  position: fixed;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet header {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px var(--gutter) 8px;
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  outline: 0;
+}
+
+.close {
+  flex: none;
   background: var(--ink);
-  transform: translateX(calc(100% * var(--step, 0)));
-  transition: transform 0.35s var(--ease);
+  color: var(--bg);
+  border: 0;
+}
+
+.sheet .body {
+  flex: 1;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: 6px var(--gutter) max(20px, env(safe-area-inset-bottom));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
 }
 
 /* Form */
-
-h1 {
-  margin: 0;
-  font-size: clamp(32px, 3.6vw, 44px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
 
 section {
   display: grid;
@@ -180,7 +273,7 @@ textarea:focus {
 textarea {
   min-height: 118px;
   max-height: 260px;
-  margin-top: -8px;
+  margin-top: 0;
   font-family: Literata, Georgia, serif;
   font-size: 18px;
   resize: none;
@@ -249,10 +342,6 @@ button,
     transform 0.18s var(--ease),
     background-color 0.25s,
     opacity 0.25s;
-}
-
-.tabs button {
-  display: block;
 }
 
 button:active,
@@ -433,39 +522,13 @@ button:active,
 
 /* Main button */
 
-.foot {
-  position: sticky;
-  bottom: 0;
-  display: grid;
-  gap: 6px;
-  margin-inline: calc(-1 * var(--gutter));
-  padding: 10px var(--gutter) max(12px, env(safe-area-inset-bottom));
-  background: var(--bg);
-}
-
-/* Fades what scrolls under the button, as a hint that there is more */
-.foot::before {
-  content: '';
-  position: absolute;
-  inset: -22px 0 auto;
-  height: 22px;
-  background: linear-gradient(transparent, var(--bg));
-  pointer-events: none;
-}
-
 #go {
-  position: relative;
-  width: 100%;
+  grid-column: 1 / -1;
   min-height: 54px;
   font-size: 18px;
   background: var(--ink);
   color: var(--bg);
   border: 0;
-}
-
-#go:disabled {
-  opacity: 0.45;
-  cursor: default;
 }
 
 #go.success {
@@ -508,87 +571,43 @@ p {
   display: none;
 }
 
-/* Phone. The fields stay at the top, clear of the keyboard, so Safari has no reason to
-   move the page when one is tapped. The preview goes below them, and only moves above in
-   the design step, where nothing is typed. */
+/* Phone. Cita and Libro fill the screen with the fields at the top, clear of the keyboard,
+   so Safari has no reason to move the page. Diseño takes the lower half and the story
+   shrinks to stay in sight above it. */
 @media (max-width: 799px) {
-  h1 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .sheet {
+    inset: 10px 0 0;
+    border-radius: 22px 22px 0 0;
   }
-  main {
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
+  .sheet::backdrop {
+    background: #0008;
   }
-  .top,
-  form {
-    display: contents;
+  .sheet header {
+    touch-action: none;
   }
-  .tabs {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    margin: 0;
-    padding: 8px calc(var(--gutter) + 3px);
-    border-radius: 0;
-    background: var(--bg);
-  }
-  .tabs::before {
+  .sheet header::before {
     content: '';
     position: absolute;
-    inset: 5px var(--gutter);
-    border-radius: 13px;
-    background: var(--fill);
+    top: 6px;
+    left: calc(50% - 18px);
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
   }
-  .marker {
-    inset: 8px auto 8px calc(var(--gutter) + 3px);
-    width: calc((100% - 2 * var(--gutter) - 6px) / 3);
+  #diseno {
+    top: auto;
+    height: var(--sheet);
   }
-  section {
-    order: 2;
-    padding: 10px var(--gutter) 12px;
+  #diseno::backdrop {
+    background: transparent;
   }
-  #stage {
-    order: 3;
-    position: relative;
-    flex: 1 0 240px;
-  }
-  .foot {
-    order: 4;
-    z-index: 3;
-    margin: 0;
-  }
-  .foot::before {
-    display: none;
-  }
-  .story {
-    position: absolute;
-    inset: 12px auto 12px 50%;
-    translate: -50% 0;
+  [data-sheet='diseno'] #stage {
+    bottom: calc(var(--sheet) + 14px);
   }
   textarea {
     max-height: 150px;
   }
-
-  [data-step='diseno'] #stage {
-    order: 1;
-    position: sticky;
-    top: 60px;
-    z-index: 2;
-    flex: 0 0 40svh;
-  }
-  [data-step='diseno'] .tabs {
-    order: 0;
-  }
-  [data-step='diseno'] .foot::before {
-    display: block;
-  }
-
   #styles {
     grid-template-columns: repeat(3, 66px);
     gap: 26px;
@@ -598,49 +617,48 @@ p {
   }
 }
 
+/* Computer. The controls float below the story and the modals open at its side */
 @media (min-width: 800px) {
-  main {
-    --gutter: clamp(28px, 4vw, 56px);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    min-height: 100vh;
-  }
-  .top {
-    display: contents;
+  body {
+    --bar: 78px;
+    --panel: 420px;
+    --gutter: 22px;
   }
   #stage {
-    display: grid;
-    place-items: center;
-    grid-column: 1;
-    grid-row: 1 / 4;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    padding: 0 var(--gutter);
+    inset: 28px 28px calc(var(--bar) + 48px);
   }
-  /* As large as fits both ways, always whole */
   .story {
-    width: min(100%, 50.6vh, 560px);
-    height: auto;
     border-radius: 22px;
   }
-  h1,
-  .tabs,
-  form {
-    grid-column: 2;
-    justify-self: center;
-    width: min(100% - 2 * var(--gutter), 540px);
+  .bar {
+    inset: auto auto 24px 50%;
+    translate: -50% 0;
+    width: 560px;
+    grid-template-columns: repeat(3, 84px) 1fr;
+    align-content: center;
+    padding: 0 12px;
+    border-radius: 22px;
+    box-shadow: 0 10px 34px #0005;
+    transition: left 0.35s var(--ease);
   }
-  h1 {
-    margin: clamp(24px, 9vh, 110px) 0 24px;
+  #go {
+    grid-column: auto;
   }
-  form {
-    padding: 26px 0 0;
+  #msg {
+    bottom: calc(var(--bar) + 40px);
   }
-  .foot {
-    margin-inline: 0;
-    padding-inline: 0;
+  .sheet {
+    inset: 28px 28px auto auto;
+    width: var(--panel);
+    max-height: calc(100vh - 56px);
+    border-radius: 22px;
+    box-shadow: 0 14px 44px #0006;
+  }
+  [data-sheet] #stage {
+    right: calc(var(--panel) + 56px);
+  }
+  [data-sheet] .bar {
+    left: calc((100vw - var(--panel) - 28px) / 2);
   }
   /* A mouse cannot swipe sideways, so all the results show at once */
   #hits {
@@ -648,6 +666,20 @@ p {
     margin-inline: 0;
     padding-inline: 6px;
     overflow: visible;
+  }
+}
+
+/* Not enough width for the whole bar beside a modal */
+@media (min-width: 800px) and (max-width: 1080px) {
+  .bar {
+    width: min(560px, 100vw - 56px);
+  }
+  [data-sheet] .bar {
+    width: calc(100vw - var(--panel) - 84px);
+    grid-template-columns: repeat(3, 1fr);
+  }
+  [data-sheet] #go {
+    display: none;
   }
 }
 

@@ -3,19 +3,9 @@ export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const EASE = 'cubic-bezier(.2, .8, .2, 1)';
 
 export function animate(element, frames, duration, options = {}) {
-  if (calm.matches || !element.animate) return;
-  element.animate(frames, { duration, easing: EASE, ...options });
+  if (calm.matches || !element.animate) return null;
+  return element.animate(frames, { duration, easing: EASE, ...options });
 }
-
-export const slideIn = (element, direction) =>
-  animate(
-    element,
-    [
-      { opacity: 0, transform: `translateX(${direction * 36}px)` },
-      { opacity: 1, transform: 'none' },
-    ],
-    320,
-  );
 
 export const rise = (element, delay = 0) =>
   animate(

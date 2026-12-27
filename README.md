@@ -17,7 +17,7 @@ assets/icons/           los íconos
 scripts/version.mjs     marca la versión de los archivos
 js/main.js              el arranque y el formulario
 js/card.js              el dibujo de la imagen y sus tres estilos
-js/steps.js             los tres pasos y sus pestañas
+js/sheets.js            los modales de Cita, Libro y Diseño
 js/covers.js            la búsqueda de portadas en Open Library
 js/share.js             la vista previa, compartir y guardar
 js/motion.js            las animaciones

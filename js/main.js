@@ -4,9 +4,9 @@ import { COLORS } from './colors.js';
 import { closeResults, connectCovers } from './covers.js';
 import { dominantColor, loadImage, shadeFor, shrink } from './images.js';
 import { rise } from './motion.js';
-import { changed, onDraw, render, say, submit, updateButton } from './share.js';
+import { changed, onDraw, render, send, updateButton } from './share.js';
 import { media, restore, savePhoto, state } from './state.js';
-import { connectSteps, isLast } from './steps.js';
+import { connectSheets, isOpen } from './sheets.js';
 
 const $ = (id) => document.getElementById(id);
 const FIELDS = ['quote', 'book', 'author', 'page'];
@@ -28,7 +28,7 @@ function buildStyles() {
 // The three styles in miniature, with the person's own quote
 const full = document.createElement('canvas');
 function drawMiniatures() {
-  if (!isLast()) return;
+  if (!isOpen('diseno')) return;
   full.width = W;
   full.height = H;
   const x = full.getContext('2d');
@@ -124,6 +124,7 @@ async function setPhoto(blob) {
   state.tone = dominantColor(media.photo);
   state.dark = shadeFor(media.photo);
   state.pos = '50';
+  $('photoNote').textContent = '';
   savePhoto();
   const first = $('tune').hidden;
   showControls();
@@ -176,11 +177,11 @@ function connectForm() {
     },
     (text) => ($('found').textContent = text),
   );
-  onFile('photo', setPhoto, say);
+  onFile('photo', setPhoto, (text) => ($('photoNote').textContent = text));
   $('clear').addEventListener('click', clearOrUndo);
   $('drop').addEventListener('click', removeCover);
   $('dropPhoto').addEventListener('click', removePhoto);
-  $('f').addEventListener('submit', submit);
+  $('go').addEventListener('click', send);
 }
 
 await restore(loadImage);
@@ -188,11 +189,11 @@ buildStyles();
 showControls();
 connectForm();
 connectCovers(setCover);
-connectSteps(() => {
-  updateButton();
+connectSheets(() => {
   drawMiniatures();
   fitQuote();
 });
+updateButton();
 onDraw(drawMiniatures);
 render();
 rise(document.querySelector('.story'));

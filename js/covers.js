@@ -53,7 +53,7 @@ export async function search() {
     return $('book').focus();
   }
   showResults(...Array.from({ length: 5 }, placeholder));
-  $('hits').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+  $('hits').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   note('Buscando portadas…');
   try {
     const books = await searchCovers(`${state.book.trim()} ${state.author.trim()}`.trim());

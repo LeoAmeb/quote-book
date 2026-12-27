@@ -3,7 +3,7 @@ import { drawStory, H, quoted, W } from './card.js';
 import { mix, palette } from './colors.js';
 import { animate, pop } from './motion.js';
 import { media, saveDraft, state } from './state.js';
-import { isLast, markDone, next } from './steps.js';
+import { markDone, openSheet } from './sheets.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('out');
@@ -80,9 +80,6 @@ export function changed({ fade = false } = {}) {
 // Computers have a share menu too, but Instagram is not in it: there, saving is what works
 const onPhone = matchMedia('(pointer: coarse)').matches;
 
-const LATER = onPhone
-  ? 'Después abre Instagram, crea una historia y elige esta imagen.'
-  : 'Se descarga en tu computadora. Para subirla a Instagram, pásala a tu teléfono.';
 const SAVED = onPhone
   ? 'Abre Instagram, crea una historia y elige la imagen guardada.'
   : 'Imagen descargada. Pásala a tu teléfono para subirla a Instagram.';
@@ -101,20 +98,23 @@ export function updateButton() {
   const written = !!state.quote.trim();
   markDone('cita', written);
   markDone('libro', !!state.book.trim());
-  const share = canShare();
-  const last = isLast();
-  $('go').disabled = last && !written;
-  if (!busy) $('goText').textContent = !last ? 'Siguiente' : share ? 'Compartir historia' : 'Guardar imagen';
-  $('msg').textContent = !last
-    ? ''
-    : !written
-      ? 'Escribe una cita para poder compartirla.'
-      : message || (share ? 'Elige Instagram en el menú de tu teléfono.' : LATER);
+  if (!busy)
+    $('goText').textContent = !written
+      ? 'Escribir una cita'
+      : canShare()
+        ? 'Compartir historia'
+        : 'Guardar imagen';
+  $('msg').textContent = message;
 }
 
-export function say(text) {
+function say(text) {
   message = text;
   $('msg').textContent = text;
+  setTimeout(() => {
+    if (message !== text) return;
+    message = '';
+    $('msg').textContent = '';
+  }, 7000);
 }
 
 // Returns 'shared', 'saved' or 'cancelled'
@@ -137,10 +137,9 @@ async function sendImage() {
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export async function submit(event) {
-  event.preventDefault();
-  if (!isLast()) return next();
-  if (busy || !state.quote.trim()) return;
+export async function send() {
+  if (busy) return;
+  if (!state.quote.trim()) return openSheet('cita');
   busy = true;
   $('go').classList.add('busy');
   let result = '';
